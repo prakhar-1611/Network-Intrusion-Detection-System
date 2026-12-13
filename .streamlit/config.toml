@@ -1,0 +1,16 @@
+# dark "SOC console" theme so streamlit's own widgets and tables match the
+# custom CSS in app/dashboard.py, and no usage stats are sent (the demo also
+# works offline)
+[theme]
+base = "dark"
+primaryColor = "#5B9DD9"
+backgroundColor = "#0A0E12"
+secondaryBackgroundColor = "#12181F"
+textColor = "#E6EAEF"
+font = "sans serif"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = false
