@@ -21,3 +21,7 @@ __pycache__/
 # OS/editor junk
 .DS_Store
 .vscode/
+# detector output and drop folder
+alerts/
+inbox/
+.pytest_cache/

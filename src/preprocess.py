@@ -6,6 +6,9 @@ import pandas as pd
 # numpy is used here mainly for handling infinity values and doing the where check
 import numpy as np
 
+# shared label clean-up, also used by the detector and dashboard
+from severity import normalize_label
+
 # these are the columns that identify a specific device or session instead of describing
 # how the traffic actually behaved, keeping them would let the model just memorize which
 # ip was the attacker in this one 2017 capture instead of learning real patterns
@@ -99,10 +102,10 @@ def clean_dataset(df: pd.DataFrame) -> pd.DataFrame:
         .astype(str)
         # removes stray spaces from the start and end of each label
         .str.strip()
-        # swaps a corrupted dash character for a normal readable dash
-        .str.replace("\x96", "-", regex=False)
-        # swaps another broken encoding symbol for a normal dash as well
-        .str.replace("�", "-", regex=False)
+        # collapses every broken encoding of the dash in "Web Attack – XSS"
+        # (\x96, the replacement character, or "ï¿½") into a plain " - " so
+        # the labels match the dashboard's severity table
+        .map(normalize_label)
     )
 
     # counts how many rows are exact duplicates of an earlier row
